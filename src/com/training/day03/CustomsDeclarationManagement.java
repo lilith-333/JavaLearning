@@ -133,11 +133,14 @@ public class CustomsDeclarationManagement {
                 // Validate merchandise category
                 int categoryCode;
                 do {
-                    System.out.println("--- Merchandise categories ---");
-                    System.out.println("1. Electronics");
-                    System.out.println("2. Textiles");
-                    System.out.println("3. Other merchandise");
-                    System.out.println("\n\nEnter merchandise category code: ");
+                    String categoryList = """
+                            --- Merchandise categories ---
+                            1. Electronics"
+                            2. Textiles
+                            3. Other merchandise
+                            """;
+                    System.out.println(categoryList);
+                    System.out.println("Enter merchandise category code: ");
 
                     while (!scanner.hasNextInt()) {
                         System.out.println("Error: Merchandise category code must be an integer.");
@@ -201,13 +204,13 @@ public class CustomsDeclarationManagement {
             double declarationTotalAmount = declarationTotalDuty + declarationTotalValue;
 
             // Display declaration report
-            System.out.println("========================================");
-            System.out.printf("%n          Declaration n°%d %n", declarationIndex);
+            System.out.println("\n\n========================================");
+            System.out.printf("          Declaration n°%d %n", declarationIndex);
             System.out.println("========================================");
             System.out.println("Declaration reference: " + declarationReference);
             System.out.println("Economic operator name: " + operatorName);
             System.out.println("Merchandise records: " + itemCount);
-            System.out.printf("%nTotal merchandise value: %.2f DH%n", declarationTotalValue);
+            System.out.printf("Total merchandise value: %.2f DH%n", declarationTotalValue);
             System.out.printf("Total estimated customs  duty: %.2f DH%n", declarationTotalDuty);
             System.out.printf("Total amount including duties: %.2f DH%n", declarationTotalAmount);
             System.out.println("========================================");
@@ -215,12 +218,12 @@ public class CustomsDeclarationManagement {
 
         // Calculate and display the global report
         double grandTotalAmount = globalTotalValue + globalTotalDuty;
-        System.out.println("========================================");
-        System.out.println("\n--- GLOBAL CUSTOMS DECLARATION REPORT ---\n");
+        System.out.println("\n\n========================================");
+        System.out.println("--- GLOBAL CUSTOMS DECLARATION REPORT ---");
         System.out.println("========================================");
         System.out.println("Total declarations processed: " + declarationCount);
         System.out.println("Total merchandise records: " + totalItemCount);
-        System.out.printf("%nGlobal merchandise value: %.2f DH%n", globalTotalValue);
+        System.out.printf("Global merchandise value: %.2f DH%n", globalTotalValue);
         System.out.printf("Global estimated customs duties: %.2f DH%n", globalTotalDuty);
         System.out.printf("Grand total including duties: %.2f DH%n", grandTotalAmount);
         System.out.println("========================================");
